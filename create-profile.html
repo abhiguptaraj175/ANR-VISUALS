@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create / Edit Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #333;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .profile-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.08);
+        }
+
+        .btn-secondary {
+            background: #007bff;
+        }
+
+        .btn-secondary:hover {
+            background: #0064d4;
+        }
+
+        .btn-home {
+            background: #ff5722;
+        }
+
+        .btn-home:hover {
+            background: #e64a19;
+        }
+        .footer {
+            background: #444;
+            color: #fff;
+            padding: 3rem 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            border-top: #000;
+        }
+        
+        .footer-section h3 {
+            color: #59b9e0;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #000;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a:hover {
+            color: #59b9e0;
+        }
+        
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+        }
+        .social-icons{
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding: 1rem 0;
+}
+
+.social-icons a i{
+    font-size: 20px;
+    color: var(--blue);
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Profile Form -->
+<div class="container" id="formContainer">
+    <h2>Create / Edit Profile</h2>
+
+    <input type="text" id="name" placeholder="Enter your name">
+    <input type="email" id="email" placeholder="Enter your email">
+    <input type="text" id="phone" placeholder="Enter your phone number">
+    <textarea id="bio" placeholder="Write about yourself..." rows="4"></textarea>
+
+    <button onclick="saveProfile()">Save Profile</button>
+    <button class="btn-home" onclick="goHome()">Back to Home</button>
+</div>
+
+<!-- Profile Display -->
+<div class="profile-box" id="profileBox" style="display:none;">
+    <h3>Your Profile</h3>
+    <p><strong>Name:</strong> <span id="pName"></span></p>
+    <p><strong>Email:</strong> <span id="pEmail"></span></p>
+    <p><strong>Phone:</strong> <span id="pPhone"></span></p>
+    <p><strong>Bio:</strong> <span id="pBio"></span></p>
+
+    <button class="btn-secondary" onclick="editProfile()">Edit Profile</button>
+    <button class="btn-home" onclick="goHome()">Back to Home</button>
+</div>
+
+<script>
+    // Load saved profile if available
+    window.onload = function() {
+        let saved = localStorage.getItem("userProfile");
+
+        if (saved) {
+            let data = JSON.parse(saved);
+
+            document.getElementById("formContainer").style.display = "none";
+            document.getElementById("profileBox").style.display = "block";
+
+            document.getElementById("pName").innerText = data.name;
+            document.getElementById("pEmail").innerText = data.email;
+            document.getElementById("pPhone").innerText = data.phone;
+            document.getElementById("pBio").innerText = data.bio;
+        }
+    };
+
+    // Save profile and reload page
+    function saveProfile() {
+        let profile = {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value,
+            bio: document.getElementById("bio").value
+        };
+
+        if (!profile.name || !profile.email) {
+            alert("Name and Email are required!");
+            return;
+        }
+
+        localStorage.setItem("userProfile", JSON.stringify(profile));
+        alert("Profile saved!");
+
+        location.reload();
+    }
+
+    // Edit profile button clicked
+    function editProfile() {
+        let saved = JSON.parse(localStorage.getItem("userProfile"));
+
+        // Load saved values back into form
+        document.getElementById("name").value = saved.name;
+        document.getElementById("email").value = saved.email;
+        document.getElementById("phone").value = saved.phone;
+        document.getElementById("bio").value = saved.bio;
+
+        document.getElementById("profileBox").style.display = "none";
+        document.getElementById("formContainer").style.display = "block";
+    }
+
+    // Go to home page
+    function goHome() {
+        window.location.href = "index4.html"; // change to your homepage filename
+    }
+</script>
+<footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About ANR Visuals</h3>
+                <p>"Simplifying Data. Amplifying decisions"</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index4.html">Home</a>
+                <a href="about4.html">About Us</a>
+                <a href="contact2.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📞 Phone: +91 9334099654</p>
+                <p>📧 Email: anrvisuals4@gmail.com</p>
+                <p>🕒 Hours: 24*7</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 anrvisuals. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-codepen"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

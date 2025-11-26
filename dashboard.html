@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #3b4c4f;
+      padding: 30px;
+    }
+    .contact-content {
+      background: rgb(196, 242, 243);
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      max-width: 600px;
+      margin: 100px ;
+      
+    }
+    input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #fff;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #0072ff;
+      color: rgb(230, 166, 166);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .protfolio-container{
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+        }
+        .navlist{
+           display: flex;
+           gap: 3.5rem;
+           height: 10vh;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+        }
+        .navlist li{
+            list-style: none;
+        }
+        .navlist li a{
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 1rem;
+            color: #fff;
+        }
+         footer {
+            background: #444;
+            color: #fff;
+            padding: 3rem 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            border-top: 1px solid #ccc;
+        }
+        
+        .footer-section h3 {
+            color: #59b9e0;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a:hover {
+            color: #59b9e0;
+        }
+        
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+        }
+        .social-icons{
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding: 1rem 0;
+}
+
+.social-icons a i{
+    font-size: 20px;
+    color: var(--blue);
+}
+
+    
+  </style>
+</head>
+<body>
+  <div class="portfolio-container">
+    <ul class="navlist">
+      <li><a href="index4.html" class="active">home</a></li>
+            <li><a href="#">work</a></li>
+            <li><a href="about3.html">about</a></li>
+            <li><a href="contact.html">contact</a></li>
+    </ul>
+  </div>
+
+
+  <div class="contact-content">
+    <form class="contact-form" onsubmit="return submitForm(event)" enctype="multipart/form-data">
+    <h2>Welcome to Dashboard</h2>
+    <p>Enter your company details below:</p>
+
+    <label>Company Name:</label>
+    <input type="text" id="companyName" placeholder="Enter Company Name" required />
+
+    <label>Dataset Name:</label>
+    <input type="text" id="datasetName" placeholder="Enter Dataset Name" required />
+
+    <label>Upload CSV File:</label>
+    <input type="file" id="csvFile" accept=".csv" required />
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+async function submitForm(event) {
+    event.preventDefault();
+
+    let formData = new FormData();
+    formData.append("companyName", document.getElementById("companyName").value);
+    formData.append("datasetName", document.getElementById("datasetName").value);
+    formData.append("csvFile", document.getElementById("csvFile").files[0]);
+
+    const res = await fetch("http://localhost:5000/upload", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await res.json();
+    alert(data.message);
+}
+</script>
+    
+      
+    
+  </div>
+   <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About ANR Visuals</h3>
+                <p>"Simplifying Data. Amplifying decisions"</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index4.html">Home</a>
+                <a href="about3.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📞 Phone: +91 9334099654</p>
+                <p>📧 Email: anrvisuals4@gmail.com</p>
+                <p>🕒 Hours: 24*7</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 anrvisuals. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-codepen"></i></a>
+            </div>
+        </div>
+    </footer>
+
+  
+    
+        
+    
+    
+
+
+</body>
+</html>

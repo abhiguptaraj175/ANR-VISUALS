@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Radisson Blu Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f4c430;
+            text-decoration: none;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+        }
+        
+        nav ul li a:hover {
+            color: #f4c430;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url("IMAGE/1000009086.jpg") center/cover;
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 60px;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            color: #f4c430;
+        }
+        
+        /* About Content */
+        .about-section {
+            padding: 5rem 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            ;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+        
+        .about-content:nth-child(even) {
+            direction: rtl;
+        }
+        
+        .about-content:nth-child(even) > * {
+            direction: ltr;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: black;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-text p {
+            font-size: 1.1rem;
+            color:#1a1a2e;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        /* Values Section */
+        .values {
+            background: #16213e;
+            padding: 5rem 20px;
+        }
+        
+        .values-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #f4c430;
+            margin-bottom: 3rem;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .value-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .value-card h3 {
+            font-size: 1.5rem;
+            color: #f4c430;
+            margin-bottom: 1rem;
+        }
+        
+        .value-card p {
+            color: #333;
+        }
+        
+        /* Team Section */
+        .team {
+            padding: 5rem 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 5px solid #f4c430;
+        }
+        
+        .team-member h3 {
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-member .role {
+            color: #f4c430;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-member p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 3rem 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+        
+        .footer-section h3 {
+            color: #f4c430;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a:hover {
+            color: #f4c430;
+        }
+        
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="INDEX.HTML" class="logo">ANR Visuals</a>
+            <ul>
+                <li><a href="INDEX.HTML">Home</a></li>
+                <li><a href="about4.html">About</a></li>
+                <li><a href="project.html">project</a></li>
+                <li><a href="contact2.html">contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>About ANR Visuals</h1>
+    </div>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>about</h2>
+                <p><strong> ANR VISUALS</strong> is a data visualization and analytics platform that helps businesses transform their raw data into meaningful insights.<br> 
+              company focuses on <u> cleaning, analysis, and dashboard creation</u> to make complex information easy to understand.</p>
+
+                
+            </div>
+            <div class="about-image">
+                <img src="IMAGE/1000009083.jpg" alt="dataset cleaning process">
+            </div>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h2>working</h2>
+                <p>In this platform, users can<u> upload their datasets (CSV files)</u>, and the <strong> ANR VISUALS team </strong> employees manually clean, organize, and analyze the data. ,<br>After processing, the company creates interactive and visually appealing dashboards that help clients understand their data better and make informed decisions.</p>
+
+              Our goal is to simplify data handling for every user — from startups to large enterprises — by providing a smart, efficient, and user-friendly data visualization service.<br>
+            </div>
+            <div class="about-image">
+                <img src="IMAGE/1000009085.png" alt="working">
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values">
+        <div class="values-container">
+            <h2 class="section-title">Our Core Values</h2>
+            <p class="section-subtitle">What defines us</p>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🌟</div>
+                    <h3>custom dataset support</h3>
+                    <p>Upload your own CSV files or data sources, and get them transformed into clean, structured, and analysis-ready datasets.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3>expert data cleaning</h3>
+                    <p>Our team manually cleans, organizes, and validates your data to ensure accuracy, consistency, and high-quality insights.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">♻</div>
+                    <h3>interactive dashboard</h3>
+                    <p>Explore your data through visually rich dashboards, charts, and reports that help you understand trends, patterns, and performance metrics.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>client friendiy interface</h3>
+                    <p>Designed for all users—technical or non-technical—ANR VISUALS makes it easy to navigate insights, generate reports, and make informed business decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team">
+        <h2 class="section-title">Meet Our Team</h2>
+        <p class="section-subtitle">The masters behind your experience</p>
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="IMAGE/abhishek.png" alt="abhishek">
+                <h3> Abhishek kr. gupta</h3>
+                <p class="role">web developer</p>
+                <p>Final-year BCA student skilled in data analysis and visualization,web developer.
+He has hands-on experience from his internship at NIELIT, Ranchi.</p>
+            </div>
+            <div class="team-member">
+                <img src="IMAGE/naween.jpg" alt="naween">
+                <h3>Naween kr. mahto</h3>
+                <p class="role">Data analyst</p>
+                <p>Final-year BCA student skilled in data analysis and visualization.He has hands-on experience from his internship at NIELIT, Ranchi.</p>
+            </div>
+            <div class="team-member">
+                <img src="IMAGE/ritesh.jpg" alt="ritesh">
+                <h3>Ritesh singh</h3>
+                <p class="role">Data analyst</p>
+                <p>Final-year BCA student skilled in data analysis and visualization. He has hands-on experience from his internship at NIELIT, Ranchi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About ANR Visuals</h3>
+                <p>"Simplifying Data. Amplifying decisions"</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="INDEX.HTML">Home</a>
+                <a href="about3.html">About Us</a>
+                <a href="contact2.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📞 Phone: +91 9334099654</p>
+                <p>📧 Email: anrvisuals4@gmail.com</p>
+                <p>🕒 Hours: 24*7</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 anrvisuals. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>portfolio website</title>
+    <link rel="stylesheet" href="style5.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    
+    <div class="main-area">
+
+        <!-- Menu Button -->
+        <span class="menu-btn" onclick="toggleMenu()">☰</span>
+
+        <!-- Sidebar -->
+        <div class="side-bar" id="sideMenu">
+            <a href="index4.html">Home</a>
+            <a href="create-profile.html">Profile</a>
+            <a href="#">Settings</a>
+            <a href="contact.html">Contact</a>
+            <a href="index.html">Logout</a>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-codepen"></i></a>
+            </div>
+        </div>
+
+        <!-- Working Area -->
+        <div class="working-area">
+
+            <!-- Navbar -->
+            <nav class="navbar"> 
+                <ul class="navlist">
+                    <li><a href="#" class="navlinks">Home</a></li>
+                    <li><a href="#" class="navlinks">Work</a></li>
+                    <li><a href="about3.html" class="navlinks">About</a></li>
+                    <li><a href="project2.html" class="navlinks">Project</a></li>
+                </ul>
+            </nav>
+
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="content">
+                    <h1>Visualize your world.<br> Control your future</h1>
+                    <p class="detail">
+                        We transform your complex raw datasets into intuitive, interactive dashboards 
+                        that drive growth. Custom dashboards designed by ANR Visuals don't just report 
+                        history—they illuminate your next milestone.
+                    </p>
+
+                    <div class="btn-container">
+                        <a href="project2.html" target="_blank">
+                            <button class="btn btn-primary">View Project</button>
+                        </a>
+
+                        <a href="dashbord2.html" target="_blank">
+                            <button class="btn btn-outline">Let's Connect</button>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="design">
+                    <div class="circle circle1"></div>
+                    <div class="circle circle2"></div>
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+     <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About ANR Visuals</h3>
+                <p>"Simplifying Data. Amplifying decisions"</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index4.html">Home</a>
+                <a href="about3.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📞 Phone: +91 9334099654</p>
+                <p>📧 Email: anrvisuals4@gmail.com</p>
+                <p>🕒 Hours: 24*7</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 anrvisuals. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-codepen"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("sideMenu").classList.toggle("active");
+        }
+    </script>
+
+
+</body>
+</html>

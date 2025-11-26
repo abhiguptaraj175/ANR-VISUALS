@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    
+
+    <div class="main-area">
+         <span class="menu-btn" onclick="toggleMenu()">☰</span>
+
+    <!-- Sidebar -->
+    <div class="side-bar" id="sideMenu">
+        <a href="index3.html">Home</a>
+        <a href="create-profile.html">Profile</a>
+        <a href="#">Settings</a>
+        <a href="contact.html">contact</a>
+        <a href="INDEX.HTML">Logout</a>
+        <div class="social-icons">
+            <a href="#">
+                 <i class="fa-brands fa-facebook-f"></i>
+                 </a>
+              <a href="#">
+                <i class="fa-brands fa-twitter"></i>
+             </a>
+              <a href="#">
+                <i class="fa-brands fa-codepen"></i>
+            </a>
+        </div>
+    </div>
+
+    
+        <div class="working-area">
+        <nav class="navbar"> 
+            <ul class="navlist">
+                 <li><a href="#" class="navlinks">home</a></li>
+            <li><a href="#" class="navlinks">work</a></li>
+            <li><a href="about.html" class="navlinks">about</a></li>
+            <li><a href="project2.html" class="navlinks">project</a></li>
+
+            </ul>
+        </nav>
+        <section class="hero-section">
+            <div class="content">
+                <h1>Visulize your world. <br>Control your futuer </h1>
+                <p class="detail">We transform your complex raw datasets into intuitive, interactive dashboards that drive growth.Custom dashboards designed by ANR Visuals don't just report history—they illuminate the path to your next milestone.</p>
+                <div class="btn-container">
+                    <a href="project.html"target="_blank">
+                    <button class="button">view project</button>
+                    </a>
+                    <a href="dashboard.html" target="_blank">
+                    <button class="button">Let's connect</button>
+                    </a>
+                </div>
+
+                <div class="design">
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+
+         
+        </section>
+        </div>
+    </div>
+    <script>
+        function toggleMenu() {
+            document.getElementById("sideMenu").classList.toggle("active");
+        }
+    </script>
+
+    
+</body>
+</html>

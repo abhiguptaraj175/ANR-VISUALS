@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - NRVisuals</title>
+  <link rel="stylesheet" href="contact2.css" />
+</head>
+<body>
+  <div class="contact-container">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you! Fill out the form below and we’ll get back to you soon.</p>
+
+    <div class="contact-content">
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p><strong>Email:</strong> anrvisuals4@gmail.com</p>
+        <p><strong>Phone:</strong> +91 9334099654</p>
+        <p><strong>Address:</strong> Ranchi, Jharkhand, India</p>
+        <div class="social-links">
+          <a href="#">🌐 Website</a>
+          <a href="#">📸 Instagram</a>
+          <a href="https://www.linkedin.com/in/abhishek-gupta-3b54b82b5">💼 LinkedIn</a>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="return submitForm(event)">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required />
+
+        <label for="email">Your Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Write your message" required></textarea>
+    
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function submitForm(event) {
+      event.preventDefault();
+      alert("Thank you for contacting us! We'll reach out soon.");
+      document.querySelector(".contact-form").reset();
+      return false;
+    }
+  </script>
+  <a class="back-btn" href="INDEX.HTML">back to home</a>
+</body>
+</html>

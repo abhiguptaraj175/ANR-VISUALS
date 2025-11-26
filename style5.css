@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+:root{
+    --bg-dark:#262525;
+    --blue:#5db9ee;
+    --text-light:#ffffff;
+}
+
+/* MAIN LAYOUT */
+.main-area{
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* MENU BUTTON */
+.menu-btn {
+    font-size: 32px;
+    cursor: pointer;
+    padding: 12px;
+    background: var(--bg-dark);
+    color: #fff;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 2000;
+}
+
+/* SIDEBAR */
+.side-bar {
+    height: 100%;
+    width: 250px;
+    background: #333;
+    position: fixed;
+    top: 0;
+    left: -250px;
+    transition: 0.35s;
+    padding-top: 70px;
+    z-index: 1500;
+}
+
+.side-bar.active {
+    left: 0;
+}
+
+.side-bar a {
+    display: block;
+    color: var(--blue);
+    padding: 15px 20px;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.side-bar a:hover {
+    background: #444;
+}
+
+.social-icons{
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+.social-icons a i{
+    font-size: 20px;
+    color: var(--blue);
+}
+
+/* WORKING AREA */
+.working-area{
+    width: 100%;
+    background: var(--bg-dark);
+    padding-left: 0;
+}
+
+/* NAVBAR */
+.navlist{
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 0;
+    background: var(--bg-dark);
+    z-index: 1000;
+}
+
+.navlist li{
+    list-style: none;
+}
+
+.navlist a{
+    color: #fff;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+/* HERO SECTION */
+.hero-section{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4rem;
+    gap: 2rem;
+}
+
+.content{
+    max-width: 40rem;
+}
+
+.content h1{
+    font-size: 3.5rem;
+    color: var(--blue);
+}
+
+.detail{
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: #fff;
+    line-height: 1.7;
+}
+
+/* BUTTONS */
+.btn-container{
+    margin-top: 2rem;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.btn{
+    border: 2px solid var(--blue);
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-primary{
+    background: var(--blue);
+    color: #000;
+}
+
+.btn-primary:hover{
+    background: transparent;
+    color: var(--blue);
+}
+
+.btn-outline{
+    background: transparent;
+    color: var(--blue);
+}
+
+.btn-outline:hover{
+    background: var(--blue);
+    color: #000;
+}
+
+/* CIRCLES */
+.design .circle{
+    position: absolute;
+    border-radius: 50%;
+}
+
+.circle1{
+    width: 35rem;
+    height: 35rem;
+    background: linear-gradient(90deg,transparent 50%,var(--bg-dark) 50%);
+    top: 50%;
+    right: 10%;
+    transform: translateY(-50%);
+}
+
+.circle2{
+    width: 27rem;
+    height: 27rem;
+    background-image: url("IMAGE/ANR IMAGE2.jpg");
+    background-size: cover;
+    background-position: center;
+    border: 12px solid #fff;
+    box-shadow: 0 0 1rem #59b9e0;
+    top: 50%;
+    right: 10%;
+    transform: translateY(-50%);
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width:1024px){
+    .hero-section{
+        flex-direction: column;
+        text-align: center;
+    }
+    .circle1, .circle2{
+        position: static;
+        transform: none;
+        margin-top: 2rem;
+    }
+}
+
+@media(max-width:600px){
+    .content h1{
+        font-size: 2.5rem;
+    }
+    .hero-section{
+        padding: 2rem;
+    }
+    .btn-container{
+        flex-direction: column;
+        align-items: center;
+    }
+    .side-bar{
+        width: 220px;
+    }
+}
+.footer {
+            background: #444;
+            color: #fff;
+            padding: 3rem 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            border-top: #000;
+        }
+        
+        .footer-section h3 {
+            color: #59b9e0;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #000;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a:hover {
+            color: #59b9e0;
+        }
+        
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+        }
+        .social-icons{
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding: 1rem 0;
+}
+
+.social-icons a i{
+    font-size: 20px;
+    color: var(--blue);
+}
